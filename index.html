@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CanSat Ground Control Software</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Leaflet -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <h1>🛰 CanSat Ground Control Software</h1>
+
+    <p>Real-Time Telemetry Monitoring Dashboard</p>
+
+</header>
+
+<!-- ================= TOP CONTROL BAR ================= -->
+
+<div class="topbar">
+
+    <button id="startBtn">▶ Start</button>
+
+    <button id="stopBtn">⏹ Stop</button>
+
+    <button id="exportCSV">📄 Export CSV</button>
+
+    <button id="exportGraph">📊 Export Graph</button>
+
+    <button id="syncTime">🕒 Sync Time</button>
+
+    <button id="resetPacket">🔄 Reset Packet</button>
+
+    <div id="telemetryStatus">
+
+        🔴 Telemetry Stopped
+
+    </div>
+
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+
+<div class="dashboard">
+
+    <!-- ================= TELEMETRY ================= -->
+
+    <div class="card">
+
+        <h2>Telemetry Data</h2>
+
+        <table>
+
+            <tr>
+                <td>Altitude</td>
+                <td><span id="altitude">0</span> m</td>
+            </tr>
+
+            <tr>
+                <td>Temperature</td>
+                <td><span id="temperature">0</span> °C</td>
+            </tr>
+
+            <tr>
+                <td>Pressure</td>
+                <td><span id="pressure">0</span> hPa</td>
+            </tr>
+
+            <tr>
+                <td>Battery</td>
+                <td><span id="battery">100</span>%</td>
+            </tr>
+
+            <tr>
+                <td>Latitude</td>
+                <td><span id="lat">0</span></td>
+            </tr>
+
+            <tr>
+                <td>Longitude</td>
+                <td><span id="lon">0</span></td>
+            </tr>
+
+            <tr>
+                <td>Roll</td>
+                <td><span id="roll">0</span>°</td>
+            </tr>
+
+            <tr>
+                <td>Pitch</td>
+                <td><span id="pitch">0</span>°</td>
+            </tr>
+
+            <tr>
+                <td>Yaw</td>
+                <td><span id="yaw">0</span>°</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <!-- ================= MISSION CONTROL ================= -->
+
+    <div class="card">
+
+        <h2>Mission Control</h2>
+
+        <button id="separation">Payload Separation</button>
+
+        <button id="parachute">Emergency Parachute</button>
+
+        <button id="redundant">Redundant Activation</button>
+
+        <hr>
+
+        <h3>Mission Status</h3>
+
+        <p id="status">System Ready</p>
+
+    </div>
+
+    <!-- ================= ERROR CODE ================= -->
+
+    <div class="card">
+
+        <h2>Error Code</h2>
+
+        <div class="errorBox">
+
+            <span id="errorCode">0000</span>
+
+        </div>
+
+        <p>0 = Normal</p>
+
+        <p>1 = Fault</p>
+
+    </div>
+
+    <!-- ================= ALTITUDE GRAPH ================= -->
+
+    <div class="card graph">
+
+        <h2>Altitude</h2>
+
+        <canvas id="altitudeChart"></canvas>
+
+    </div>
+
+    <!-- ================= TEMPERATURE GRAPH ================= -->
+
+    <div class="card graph">
+
+        <h2>Temperature</h2>
+
+        <canvas id="temperatureChart"></canvas>
+
+    </div>
+
+    <!-- ================= PRESSURE GRAPH ================= -->
+
+    <div class="card graph">
+
+        <h2>Pressure</h2>
+
+        <canvas id="pressureChart"></canvas>
+
+    </div>
+
+    <!-- ================= BATTERY GRAPH ================= -->
+
+    <div class="card graph">
+
+        <h2>Battery</h2>
+
+        <canvas id="batteryChart"></canvas>
+
+    </div>
+
+    <!-- ================= DESCENT RATE ================= -->
+
+    <div class="card graph">
+
+        <h2>Descent Rate</h2>
+
+        <canvas id="descentChart"></canvas>
+
+    </div>
+
+    <!-- ================= GPS MAP ================= -->
+
+    <div class="card">
+
+        <h2>GPS Tracking</h2>
+
+        <div id="map"></div>
+
+    </div>
+
+    <!-- ================= ORIENTATION ================= -->
+
+    <div class="card">
+
+        <h2>Orientation</h2>
+
+        <div class="orientation">
+
+            <h3>Roll : <span id="rollValue">0</span>°</h3>
+
+            <h3>Pitch : <span id="pitchValue">0</span>°</h3>
+
+            <h3>Yaw : <span id="yawValue">0</span>°</h3>
+
+        </div>
+
+    </div>
+
+    <!-- ================= CAMERA ================= -->
+
+    <div class="card">
+
+        <h2>Live Camera</h2>
+
+        <video id="video" autoplay playsinline></video>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <p>
+
+        CanSat Ground Control Software |
+        Aerospace Engineering Project
+
+    </p>
+
+</footer>
+
+<!-- JavaScript -->
+
+<script src="charts.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
+

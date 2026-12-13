@@ -1,0 +1,392 @@
+/* ===========================================
+   CanSat Ground Control Software
+   Professional Dashboard Theme
+=========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:#0b1120;
+    color:#ffffff;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#111827;
+    text-align:center;
+    padding:20px;
+    border-bottom:3px solid #2563eb;
+}
+
+header h1{
+    color:#38bdf8;
+    font-size:32px;
+}
+
+header p{
+    color:#cbd5e1;
+    margin-top:8px;
+    font-size:15px;
+}
+
+/* ================= TOP BAR ================= */
+
+.topbar{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:15px;
+
+    background:#1e293b;
+
+    border-bottom:2px solid #334155;
+
+}
+
+.topbar button{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.topbar button:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+.topbar button:disabled{
+
+    background:#475569;
+
+    cursor:not-allowed;
+
+}
+
+#telemetryStatus{
+
+    margin-left:20px;
+
+    font-weight:bold;
+
+    color:#22c55e;
+
+}
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+    gap:20px;
+
+    padding:20px;
+
+}
+
+/* ================= CARD ================= */
+
+.card{
+
+    background:#1e293b;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.35);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.card h2{
+
+    color:#38bdf8;
+
+    margin-bottom:15px;
+
+    border-bottom:2px solid #334155;
+
+    padding-bottom:8px;
+
+}
+
+/* ================= TABLE ================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table td{
+
+    padding:10px;
+
+    border-bottom:1px solid #334155;
+
+}
+
+table td:first-child{
+
+    font-weight:600;
+
+}
+
+/* ================= BUTTONS ================= */
+
+.card button{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-top:10px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#10b981;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    transition:.3s;
+
+}
+
+.card button:hover{
+
+    background:#059669;
+
+}
+
+/* ================= STATUS ================= */
+
+#status{
+
+    margin-top:15px;
+
+    color:#22c55e;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    font-size:18px;
+
+}
+
+/* ================= ERROR ================= */
+
+.errorBox{
+
+    background:#111827;
+
+    border:2px solid #334155;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    text-align:center;
+
+    margin-bottom:15px;
+
+}
+
+#errorCode{
+
+    font-size:55px;
+
+    font-weight:bold;
+
+    letter-spacing:6px;
+
+    color:lime;
+
+}
+
+/* ================= GRAPH ================= */
+
+canvas{
+
+    background:white;
+
+    border-radius:10px;
+
+    padding:8px;
+
+    width:100% !important;
+
+    height:250px !important;
+
+}
+
+/* ================= MAP ================= */
+
+#map{
+
+    width:100%;
+
+    height:300px;
+
+    border-radius:10px;
+
+    overflow:hidden;
+
+}
+
+/* ================= CAMERA ================= */
+
+video{
+
+    width:100%;
+
+    height:300px;
+
+    border-radius:10px;
+
+    background:black;
+
+}
+
+/* ================= ORIENTATION ================= */
+
+.orientation{
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+.orientation h3{
+
+    margin:12px 0;
+
+    color:#f8fafc;
+
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    margin-top:20px;
+
+    text-align:center;
+
+    padding:20px;
+
+    background:#111827;
+
+    color:#94a3b8;
+
+}
+
+/* ================= SCROLLBAR ================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#111827;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:10px;
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:900px){
+
+.dashboard{
+
+grid-template-columns:1fr;
+
+}
+
+.topbar{
+
+flex-direction:column;
+
+}
+
+.topbar button{
+
+width:90%;
+
+}
+
+#telemetryStatus{
+
+margin-left:0;
+
+margin-top:10px;
+
+}
+
+header h1{
+
+font-size:26px;
+
+}
+
+}
